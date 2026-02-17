@@ -1,0 +1,709 @@
+/* =========================================================
+   1) GLOBAL THEME VARIABLES (:root)
+   - Controls overall colors, spacing, and reusable design tokens.
+   - We use a bright, professional palette: Blue + Orange.
+   ========================================================= */
+:root {
+  /* Base background + surfaces */
+  --bg: #f5f7fb;
+  --panel: #ffffff;
+  --panel2: #ffffff;
+
+  /* Text */
+  --text: rgba(18, 24, 38, 0.92);
+  --muted: rgba(18, 24, 38, 0.62);
+
+  /* Borders + shadows */
+  --border: rgba(18, 24, 38, 0.10);
+  --shadow: 0 12px 35px rgba(18, 24, 38, 0.08);
+
+  /* Accent colors (bright but clean) */
+  --blue: #0ea5e9;
+  /* sky blue */
+  --blue2: #2563eb;
+  /* deeper blue */
+  --orange: #f97316;
+  /* orange */
+  --orange2: #fb923c;
+  /* light orange */
+
+  /* Gradient accents for buttons/bars */
+  --accent: var(--blue);
+  --accent2: var(--orange);
+
+  /* Rounded corners */
+  --radius: 18px;
+}
+
+/* =========================================================
+   2) BASE RESET + BODY
+   - Default font, background, and overall site tone.
+   - Adds a soft colorful background glow (very subtle).
+   ========================================================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+
+  background:
+    radial-gradient(900px 500px at 12% 10%, rgba(14, 165, 233, 0.10), transparent 60%),
+    radial-gradient(900px 500px at 88% 18%, rgba(249, 115, 22, 0.10), transparent 60%),
+    var(--bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* App layout wrapper */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Main container used in App.jsx */
+main.container {
+  width: min(1100px, 92%);
+  margin: 24px auto;
+  flex: 1;
+}
+
+/* =========================================================
+   3) NAVBAR
+   - Light sticky navbar with subtle border.
+   - Active link has a soft blue/orange highlight.
+   ========================================================= */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+}
+
+.nav__brand {
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 0.2px;
+}
+
+.nav__links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nav__links a {
+  padding: 10px 14px;
+  border-radius: 12px;
+  color: var(--muted);
+  border: 1px solid transparent;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.nav__links a:hover {
+  background: rgba(14, 165, 233, 0.08);
+  border-color: rgba(14, 165, 233, 0.18);
+  transform: translateY(-1px);
+}
+
+.nav__links a.active {
+  color: var(--text);
+  border-color: rgba(14, 165, 233, 0.22);
+  background:
+    linear-gradient(90deg, rgba(14, 165, 233, 0.14), rgba(249, 115, 22, 0.12));
+}
+
+/* =========================================================
+   4) COMMON UI ELEMENTS (cards, headings, text)
+   - Reusable card style used across pages.
+   - Keeps everything consistent and clean.
+   ========================================================= */
+.page {
+  width: 100%;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 10px;
+}
+
+p {
+  margin: 0 0 10px;
+  line-height: 1.65;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Small row helpers */
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.wrap {
+  flex-wrap: wrap;
+}
+
+/* =========================================================
+   5) BUTTONS
+   - Primary: blue -> orange gradient for a colourful but professional look.
+   - Ghost: clean outline button.
+   ========================================================= */
+.btn {
+  background: linear-gradient(90deg, var(--blue), var(--orange));
+  border: 0;
+  color: #0b1020;
+  font-weight: 900;
+  padding: 12px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: inline-block;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+/* =========================================================
+   6) CHIPS + BULLETS
+   - Chips used in skills + projects tech tags.
+   - Adds a slight blue tint to feel less plain.
+   ========================================================= */
+.bullets {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.bullets li {
+  margin: 6px 0;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  background: rgba(14, 165, 233, 0.08);
+  border: 1px solid rgba(14, 165, 233, 0.18);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* =========================================================
+   7) HERO SECTION (banner.jpg)
+   - Site is light, but banner is dark, so overlay stays dark.
+   - Forces hero text to white so it is always readable.
+   ========================================================= */
+.heroBanner {
+  position: relative;
+  min-height: 420px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background-image: url("/banner.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+
+  /* Dark overlay for readability */
+  background: linear-gradient(90deg,
+      rgba(0, 0, 0, 0.80) 0%,
+      rgba(0, 0, 0, 0.58) 45%,
+      rgba(0, 0, 0, 0.25) 100%);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+/* Force hero text to white (independent of site theme) */
+.heroBanner,
+.heroBanner * {
+  color: rgba(255, 255, 255, 0.93);
+}
+
+.heroLeft {
+  max-width: 760px;
+}
+
+/* Badge style in hero */
+.badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.heroName {
+  margin: 14px 0 8px;
+  font-size: 56px;
+  line-height: 1.05;
+  letter-spacing: -0.6px;
+}
+
+.heroTitle {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.heroSummary {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 62ch;
+  font-size: 16px;
+}
+
+.heroActions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+/* Ghost button readable on hero */
+.heroBanner .btn--ghost {
+  color: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
+@media (max-width: 900px) {
+  .heroContent {
+    padding: 18px;
+  }
+
+  .heroName {
+    font-size: 42px;
+  }
+}
+
+/* =========================================================
+   8) HOME: QUICK HIGHLIGHTS (2x2 cards)
+   - More colourful + less bold.
+   - Reduces heavy text weight in highlight cards.
+   ========================================================= */
+.sectionTitle {
+  margin: 16px 0 12px;
+  font-size: 28px;
+  letter-spacing: -0.3px;
+}
+
+/* Two columns (2x2) */
+.highlightGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 800px) {
+  .highlightGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.highlightCard {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.highlightCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 38px rgba(18, 24, 38, 0.10);
+}
+
+/* Icon uses blue->orange to add colour */
+.highlightIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  color: #0b1020;
+  background: linear-gradient(90deg, var(--blue), var(--orange));
+  flex: 0 0 auto;
+}
+
+/* IMPORTANT: Less bold than before */
+.highlightText {
+  margin: 2px 0 0;
+  font-weight: 650;
+  /* was too bold before */
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* Location + Focus cards */
+.metaRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+@media (max-width: 800px) {
+  .metaRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+.metaCard {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+
+.metaLabel {
+  display: block;
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.metaValue {
+  display: block;
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+/* =========================================================
+   9) SKILLS PAGE
+   - Matches your screenshot layout.
+   - Keeps equal widths + adds colourful bars.
+   ========================================================= */
+.skillsHeader {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.skillsHeader h1 {
+  margin: 0;
+  font-size: 44px;
+  letter-spacing: -0.6px;
+}
+
+.skillsSub {
+  margin: 6px 0 0;
+  color: var(--blue2);
+  font-weight: 900;
+  text-transform: lowercase;
+  letter-spacing: 1px;
+  position: relative;
+  display: inline-block;
+  padding: 0 14px;
+}
+
+.skillsSub::before,
+.skillsSub::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 36px;
+  height: 2px;
+  background: var(--border);
+}
+
+.skillsSub::before {
+  left: -40px;
+}
+
+.skillsSub::after {
+  right: -40px;
+}
+
+.skillsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.skillsGrid>.card {
+  height: 100%;
+}
+
+@media (max-width: 900px) {
+  .skillsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .skillsHeader h1 {
+    font-size: 36px;
+  }
+}
+
+.barList {
+  display: grid;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.barTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.barName {
+  font-weight: 900;
+  font-size: 18px;
+}
+
+.barPct {
+  color: var(--muted);
+  font-weight: 900;
+}
+
+.barTrack {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(18, 24, 38, 0.08);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--blue2), var(--orange));
+}
+
+/* =========================================================
+   10) PROJECTS PAGE
+   - Clean grid + subtle “colour” through chips & button.
+   ========================================================= */
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 1000px) {
+  .grid3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .grid3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.project {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: 0 10px 26px rgba(18, 24, 38, 0.06);
+}
+
+.miniTitle {
+  margin: 12px 0 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+}
+
+/* =========================================================
+   11) FORMS (Contact form + search inputs)
+   - Subtle focus glow uses blue to feel more “alive”.
+   ========================================================= */
+.form {
+  display: grid;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+input,
+textarea {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(18, 24, 38, 0.02);
+  color: var(--text);
+  padding: 12px 12px;
+  outline: none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: rgba(14, 165, 233, 0.55);
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.12);
+}
+
+.error {
+  color: #ef4444;
+  font-weight: 900;
+}
+
+.success {
+  color: #059669;
+  font-weight: 900;
+  margin-top: 6px;
+}
+
+/* =========================================================
+   12) CONTACT PAGE (equal height cards)
+   - Both columns stretch to same height.
+   - Submit button stays at bottom.
+   ========================================================= */
+.contactGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.contactGrid>.card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 900px) {
+  .contactGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Left contact list */
+.contactList {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.contactItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+
+  background:
+    linear-gradient(90deg, rgba(14, 165, 233, 0.07), rgba(249, 115, 22, 0.05));
+
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.contactItem:hover {
+  transform: translateY(-1px);
+  background:
+    linear-gradient(90deg, rgba(14, 165, 233, 0.10), rgba(249, 115, 22, 0.08));
+}
+
+.contactLabel {
+  color: var(--muted);
+  font-weight: 900;
+  font-size: 13px;
+}
+
+.contactValue {
+  color: var(--text);
+  font-weight: 900;
+  text-align: right;
+}
+
+/* Keep submit button at bottom */
+.contactGrid form.form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.contactGrid form.form button {
+  margin-top: auto;
+}
+
+/* =========================================================
+   13) FOOTER
+   - Clean footer that matches light theme.
+   ========================================================= */
+.footer {
+  padding: 16px;
+  text-align: center;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.75);
+}
